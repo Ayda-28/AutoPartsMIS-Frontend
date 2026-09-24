@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ============================================================
+        عنوان و توضیحات — توسط product.js به‌صورت داینامیک به‌روزرسانی می‌شوند
+        مقدار اولیه برای زمانی است که JS هنوز اجرا نشده
+        ============================================================ -->
+    <title>جزئیات محصول | فروشگاه لوازم یدکی اکبری</title>
+    <meta name="description" content="مشخصات، قیمت و خرید آنلاین قطعات اصلی پراید، پژو و تیبا با ضمانت اصالت و گارانتی." />
+    <meta name="theme-color" content="#0b0b12" />
+
+    <!-- ============================================================
+        توجه: این canonical استاتیک حذف شد چون خطر duplicate شدن
+        همه محصولات را داشت. product.js مقدار درست را ست می‌کند.
+        ============================================================ -->
+    <link rel="canonical" href="https://example.com/product.html" />
+
+    <!-- ============================================================
+        Open Graph — برای پیش‌نمایش در شبکه‌های اجتماعی
+        (og:image, og:url, og:title, og:description توسط product.js آپدیت می‌شوند)
+        ============================================================ -->
+    <meta property="og:type" content="product" />
+    <meta property="og:site_name" content="فروشگاه لوازم یدکی اکبری" />
+    <meta property="og:title" content="جزئیات محصول | فروشگاه لوازم یدکی اکبری" />
+    <meta property="og:description" content="مشخصات، قیمت و خرید آنلاین قطعات اصلی پراید، پژو و تیبا" />
+    <meta property="og:image" content="https://example.com/assets/imgs/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="فروشگاه لوازم یدکی اکبری — کیفیت، اصالت، اطمینان" />
+    <meta property="og:url" content="https://example.com/product.html" />
+    <meta property="og:locale" content="fa_IR" />
+
+    <!-- ============================================================
+         Twitter Card
+         ============================================================ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="جزئیات محصول | فروشگاه لوازم یدکی اکبری" />
+    <meta name="twitter:description" content="مشخصات، قیمت و خرید آنلاین قطعات اصلی پراید، پژو و تیبا" />
+    <meta name="twitter:image" content="https://example.com/assets/imgs/og-cover.jpg" />
+
+    <!-- ============================================================
+         Product OG (برای پیش‌نمایش قیمت در بعضی شبکه‌ها)
+         مقادیر توسط product.js آپدیت می‌شوند
+         ============================================================ -->
+    <meta property="product:price:amount" content="0" />
+    <meta property="product:price:currency" content="IRR" />
+
+    <!-- ============================================================
+         Stylesheets
+         ============================================================ -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/products.css" />
+    <link rel="stylesheet" href="assets/css/product.css" />
+
+    <!-- ============================================================
+        Fonts
+        ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <!-- ============================================================
+        Favicon
+        ============================================================ -->
+    <link rel="icon" type="image/png" href="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png" />
+
+    <!-- ============================================================
+        JSON-LD (داینامیک — توسط product.js پر می‌شود)
+        ============================================================ -->
+    <script type="application/ld+json" id="productJsonLd"></script>
+    <script type="application/ld+json" id="breadcrumbJsonLd"></script>
+</head>
+<body class="products-body">
+
+    <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+    <!-- ============================================================
+        Header / Navbar
+        ============================================================ -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo-brand" aria-label="صفحه اصلی فروشگاه اکبری">
+                <div class="logo">
+                    <img src="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png"
+                        alt="لوگوی فروشگاه لوازم یدکی اکبری" width="50" height="50" />
+                </div>
+                <span class="logo-text">فروشگاه لوازم یدکی اکبری</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="#">پیگیری سفارشات</a></li>
+                    <li class="cart-item">
+                        <a href="cart.html" class="cart-link" aria-label="سبد خرید">
+                            <span class="cart-icon" aria-hidden="true">🛒</span>
+                            <span class="cart-text">سبد خرید</span>
+                            <span class="cart-badge" data-cart-badge aria-live="polite">۰</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+        Main Content
+        ============================================================ -->
+    <main class="product-page" id="main" data-product-page>
+
+        <button type="button"
+            class="back-btn"
+            id="backBtn"
+            aria-label="بازگشت به صفحه قبلی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+            <span>بازگشت</span>
+        </button>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <ol>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="products.html">همه محصولات</a></li>
+                <li id="breadcrumbName" aria-current="page"></li>
+            </ol>
+        </nav>
+
+        <!-- Loading -->
+        <div id="productLoading" class="product-loading" role="status" aria-live="polite">
+            <p>در حال بارگذاری...</p>
+        </div>
+
+        <!-- Content -->
+        <article id="productContent" class="product-detail" hidden>
+
+            <div class="product-detail-grid">
+
+                <!-- Gallery -->
+                <div class="product-detail-gallery">
+                    <div class="gallery-main">
+                        <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="تصویر قبلی">‹</button>
+                        <div class="gallery-slide" id="gallerySlide"></div>
+                        <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="تصویر بعدی">›</button>
+                        <div class="gallery-counter" id="galleryCounter" aria-live="polite">۱ از ۱</div>
+                    </div>
+                    <div class="gallery-thumbs" id="galleryThumbs" role="group" aria-label="تصاویر محصول"></div>
+                </div>
+
+                <!-- Info -->
+                <div class="product-detail-info">
+                    <span class="modal-category" id="productCategory"></span>
+                    <h1 class="product-detail-title" id="productTitle"></h1>
+                    <div class="modal-price" id="productPrice"></div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">خودروهای سازگار</div>
+                        <div class="modal-cars" id="productCars"></div>
+                        <div class="modal-cars-models" id="productCarsModels"></div>
+                    </div>
+
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <span aria-hidden="true">📄</span> توضیحات
+                        </div>
+                        <p class="modal-desc" id="productDesc"></p>
+                    </div>
+
+                    <div class="modal-section" id="productSpecsSection">
+                        <div class="modal-section-title">
+                            <span aria-hidden="true">⚙️</span> مشخصات فنی
+                        </div>
+                        <table class="modal-specs" id="productSpecs"></table>
+                    </div>
+
+                    <div class="modal-actions" id="productActions"></div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- Related -->
+        <section class="related-section" id="relatedSection" hidden>
+            <h2>محصولات مرتبط</h2>
+            <div class="products-grid" id="relatedGrid"></div>
+        </section>
+
+        <!-- ============================================================
+            Noscript — اگه JS غیرفعال بود
+            ============================================================ -->
+        <noscript>
+            <div class="product-loading" style="display:block">
+                <h2>جاوااسکریپت غیرفعال است</h2>
+                <p>برای مشاهده جزئیات این محصول، لطفاً جاوااسکریپت مرورگر را فعال کنید یا با فروشگاه تماس بگیرید.</p>
+                <a href="products.html" class="btn-cta" style="margin-top:1rem">بازگشت به لیست محصولات</a>
+            </div>
+        </noscript>
+
+    </main>
+
+    <!-- ============================================================
+        Scripts
+        ============================================================ -->
+    <script src="assets/js/config.js" defer></script>
+    <!-- TODO: پس از اتصال بک‌اند این خط را حذف کنید -->
+    <script src="assets/js/mock-data.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/product.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?q=
+Disallow: /*?car=
+Disallow: /*?category=
+
+Sitemap: https://example.com/sitemap.xml

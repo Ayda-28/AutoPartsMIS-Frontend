@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>همه محصولات | فروشگاه لوازم یدکی اکبری</title>
+    <meta name="description" content="جستجو و خرید آنلاین لوازم یدکی اصلی پراید، پژو و تیبا. فیلتر بر اساس خودرو و دسته‌بندی، مشاهده مشخصات فنی و قیمت." />
+    <meta name="theme-color" content="#0b0b12" />
+    <link rel="canonical" href="https://example.com/products.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="فروشگاه لوازم یدکی اکبری" />
+    <meta property="og:title" content="همه محصولات | فروشگاه لوازم یدکی اکبری" />
+    <meta property="og:description" content="جستجو و خرید آنلاین لوازم یدکی اصلی پراید، پژو و تیبا" />
+    <meta property="og:image" content="https://example.com/assets/imgs/og-cover.jpg" />
+    <meta property="og:url" content="https://example.com/products.html" />
+    <meta property="og:locale" content="fa_IR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/products.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png" />
+
+    <!-- ItemList JSON-LD (داینامیک توسط products.js پر می‌شود) -->
+    <script type="application/ld+json" id="listJsonLd"></script>
+
+    <!-- BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://example.com/"},
+            {"@type": "ListItem", "position": 2, "name": "همه محصولات", "item": "https://example.com/products.html"}
+        ]
+    }
+    </script>
+</head>
+<body class="products-body">
+
+    <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <a href="index.html" class="logo-brand" aria-label="صفحه اصلی فروشگاه اکبری">
+                <div class="logo">
+                    <img src="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png"
+                        alt="لوگوی فروشگاه لوازم یدکی اکبری"
+                        width="50" height="50" />
+                </div>
+                <span class="logo-text">فروشگاه لوازم یدکی اکبری</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="#">پیگیری سفارشات</a></li>
+                    <li class="cart-item">
+                        <a href="cart.html" class="cart-link" aria-label="سبد خرید">
+                            <span class="cart-icon" aria-hidden="true">🛒</span>
+                            <span class="cart-text">سبد خرید</span>
+                            <span class="cart-badge" data-cart-badge aria-live="polite">۰</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <main class="products-page" id="main">
+
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <ol>
+                <li><a href="index.html">خانه</a></li>
+                <li aria-current="page">همه محصولات</li>
+            </ol>
+        </nav>
+
+        <section class="products-header">
+            <h1>خرید لوازم یدکی پراید، پژو و تیبا</h1>
+            <p>جستجو و فیلتر در بین قطعات اصلی و باکیفیت</p>
+        </section>
+
+        <section class="filter-section" aria-label="فیلتر محصولات">
+            <div class="filter-bar" role="search" aria-label="جستجو و فیلتر محصولات">
+
+                <div class="search-box">
+                    <label for="searchInput" class="sr-only">جستجوی نام محصول</label>
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="جستجوی نام محصول..." autocomplete="off" />
+                </div>
+
+                <div class="select-wrap">
+                    <label for="carFilter" class="sr-only">فیلتر خودرو</label>
+                    <select id="carFilter">
+                        <option value="">همه خودروها</option>
+                    </select>
+                </div>
+
+                <div class="select-wrap">
+                    <label for="categoryFilter" class="sr-only">فیلتر دسته‌بندی</label>
+                    <select id="categoryFilter">
+                        <option value="">همه دسته‌بندی‌ها</option>
+                    </select>
+                </div>
+
+                <button type="button" class="reset-btn" id="resetBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6a5.9 5.9 0 0 1 4.22 1.78L13 11h7V4z"/>
+                    </svg>
+                    <span>حذف فیلترها</span>
+                </button>
+
+            </div>
+
+            <div class="results-info" aria-live="polite">
+                <span id="resultsCount">در حال بارگذاری...</span>
+            </div>
+        </section>
+
+        <h2 class="sr-only">لیست محصولات</h2>
+
+        <section class="products-grid" id="productsGrid" aria-label="لیست محصولات"></section>
+
+        <noscript>
+            <div class="no-results" style="display:block">
+                <div class="no-results-icon" aria-hidden="true">⚠️</div>
+                <h3>جاوااسکریپت غیرفعال است</h3>
+                <p>برای مشاهده لیست محصولات، لطفاً جاوااسکریپت مرورگر را فعال کنید یا با فروشگاه تماس بگیرید.</p>
+            </div>
+        </noscript>
+
+        <div class="no-results" id="noResults" hidden>
+            <div class="no-results-icon" aria-hidden="true">🔍</div>
+            <h3>محصولی یافت نشد</h3>
+            <p>فیلترها یا عبارت جستجو را تغییر دهید.</p>
+        </div>
+
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <!-- TODO: پس از اتصال بک‌اند این خط را حذف کنید -->
+    <script src="assets/js/mock-data.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/products.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>تکمیل اطلاعات و ثبت سفارش | فروشگاه لوازم یدکی اکبری</title>
+    <meta name="description" content="تکمیل اطلاعات ارسال و ثبت سفارش در فروشگاه لوازم یدکی اکبری." />
+    <meta name="theme-color" content="#0b0b12" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://example.com/checkout.html" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/checkout.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png" />
+</head>
+<body class="checkout-body">
+
+    <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+    <!-- ============================================================
+         Header / Navbar
+         ============================================================ -->
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <a href="index.html" class="logo-brand" aria-label="صفحه اصلی فروشگاه اکبری">
+                <div class="logo">
+                    <img src="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png"
+                        alt="لوگوی فروشگاه لوازم یدکی اکبری"
+                        width="50" height="50" />
+                </div>
+                <span class="logo-text">فروشگاه لوازم یدکی اکبری</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="#">پیگیری سفارشات</a></li>
+                    <li class="cart-item">
+                        <a href="cart.html" class="cart-link" aria-label="سبد خرید">
+                            <span class="cart-icon" aria-hidden="true">🛒</span>
+                            <span class="cart-text">سبد خرید</span>
+                            <span class="cart-badge" data-cart-badge aria-live="polite">۰</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- ============================================================
+         Main
+         ============================================================ -->
+    <main class="checkout-page" id="main">
+
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <ol>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="cart.html">سبد خرید</a></li>
+                <li aria-current="page">تکمیل اطلاعات</li>
+            </ol>
+        </nav>
+
+        <section class="checkout-header">
+            <h1>تکمیل اطلاعات و ثبت سفارش</h1>
+            <p>لطفاً اطلاعات گیرنده و آدرس ارسال را با دقت وارد کنید</p>
+        </section>
+
+        <!-- اگر کاربر مستقیم اومد و سبد خالی بود -->
+        <div class="empty-checkout" id="emptyCheckout" hidden>
+            <div class="empty-checkout-icon" aria-hidden="true">🛒</div>
+            <h2>سبد خرید شما خالی است</h2>
+            <p>برای ثبت سفارش ابتدا محصولی به سبد اضافه کنید.</p>
+            <a href="products.html" class="btn-primary">
+                مشاهده محصولات
+            </a>
+        </div>
+
+        <!-- چیدمان اصلی -->
+        <div class="checkout-layout" id="checkoutLayout" hidden>
+
+            <!-- ============ ستون فرم ============ -->
+            <section class="checkout-form-section" aria-label="اطلاعات گیرنده">
+
+                <form id="checkoutForm" novalidate>
+
+                    <!-- گیرنده -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">
+                            <span class="legend-num" aria-hidden="true">۱</span>
+                            اطلاعات گیرنده
+                        </legend>
+
+                        <div class="form-row form-row-2">
+                            <div class="form-group">
+                                <label for="firstName">نام <span class="required">*</span></label>
+                                <input type="text" id="firstName" name="firstName"
+                                    placeholder="مثلاً: علی" autocomplete="given-name" required />
+                                <span class="field-error" data-error-for="firstName"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">نام خانوادگی <span class="required">*</span></label>
+                                <input type="text" id="lastName" name="lastName"
+                                    placeholder="مثلاً: اکبری" autocomplete="family-name" required />
+                                <span class="field-error" data-error-for="lastName"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row form-row-2">
+                            <div class="form-group">
+                                <label for="phone">شماره تماس <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone"
+                                    placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                                    autocomplete="tel"
+                                    inputmode="numeric"
+                                    maxlength="11"
+                                    required />
+                                <span class="field-hint">شماره موبایل ۱۱ رقمی</span>
+                                <span class="field-error" data-error-for="phone"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">کد پستی <span class="required">*</span></label>
+                                <input type="text" id="postalCode" name="postalCode"
+                                    placeholder="۱۰ رقم بدون خط تیره"
+                                    autocomplete="postal-code"
+                                    inputmode="numeric"
+                                    maxlength="10"
+                                    required />
+                                <span class="field-hint">۱۰ رقم</span>
+                                <span class="field-error" data-error-for="postalCode"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- آدرس -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">
+                            <span class="legend-num" aria-hidden="true">۲</span>
+                            آدرس ارسال
+                        </legend>
+
+                        <div class="form-row form-row-2">
+                            <div class="form-group">
+                                <label for="province">استان <span class="required">*</span></label>
+                                <select id="province" name="province" required>
+                                    <option value="">انتخاب کنید</option>
+                                    <option value="تهران">تهران</option>
+                                    <option value="البرز">البرز</option>
+                                    <option value="اصفهان">اصفهان</option>
+                                    <option value="خراسان رضوی">خراسان رضوی</option>
+                                    <option value="فارس">فارس</option>
+                                    <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+                                    <option value="آذربایجان غربی">آذربایجان غربی</option>
+                                    <option value="خوزستان">خوزستان</option>
+                                    <option value="گیلان">گیلان</option>
+                                    <option value="مازندران">مازندران</option>
+                                    <option value="قم">قم</option>
+                                    <option value="کرمان">کرمان</option>
+                                    <option value="یزد">یزد</option>
+                                    <option value="سایر">سایر</option>
+                                </select>
+                                <span class="field-error" data-error-for="province"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">شهر <span class="required">*</span></label>
+                                <input type="text" id="city" name="city"
+                                    placeholder="مثلاً: تهران" required />
+                                <span class="field-error" data-error-for="city"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">آدرس کامل <span class="required">*</span></label>
+                            <textarea id="address" name="address" rows="3"
+                                placeholder="خیابان، کوچه، نشانی دقیق..."
+                                required></textarea>
+                            <span class="field-hint">خیابان اصلی، کوچه، جهت</span>
+                            <span class="field-error" data-error-for="address"></span>
+                        </div>
+
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label for="plaque">پلاک <span class="required">*</span></label>
+                                <input type="text" id="plaque" name="plaque"
+                                    placeholder="مثلاً: ۱۲" required />
+                                <span class="field-error" data-error-for="plaque"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="unit">واحد</label>
+                                <input type="text" id="unit" name="unit"
+                                    placeholder="مثلاً: ۳" />
+                            </div>
+                            <div class="form-group">
+                                <label for="floor">طبقه</label>
+                                <input type="text" id="floor" name="floor"
+                                    placeholder="مثلاً: ۲" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">توضیحات تکمیلی (اختیاری)</label>
+                            <textarea id="notes" name="notes" rows="2"
+                                placeholder="مثلاً: تحویل بعد از ساعت ۵ عصر"></textarea>
+                        </div>
+                    </fieldset>
+
+                </form>
+            </section>
+
+            <!-- ============ ستون خلاصه سفارش ============ -->
+            <aside class="checkout-summary" aria-label="خلاصه سفارش">
+
+                <h2 class="summary-title">خلاصه سفارش</h2>
+
+                <!-- لیست محصولات -->
+                <div class="summary-items" id="summaryItems"></div>
+
+                <div class="summary-divider" aria-hidden="true"></div>
+
+                <div class="summary-row">
+                    <span>تعداد اقلام</span>
+                    <span id="summaryTotalQty">۰</span>
+                </div>
+                <div class="summary-row">
+                    <span>جمع کل اقلام</span>
+                    <span id="summarySubtotal">۰</span>
+                </div>
+                <div class="summary-row summary-shipping-row">
+                    <span>هزینه ارسال</span>
+                    <span id="summaryShipping">۰</span>
+                </div>
+
+                <div class="summary-divider" aria-hidden="true"></div>
+
+                <div class="summary-row summary-total-row">
+                    <span>مبلغ قابل پرداخت</span>
+                    <span id="summaryTotal">۰ تومان</span>
+                </div>
+
+                <!-- دکمه‌ها -->
+                <button type="button" class="btn-submit" id="payBtn" form="checkoutForm">
+                    ثبت سفارش و پرداخت
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </button>
+
+                <a href="index.html" class="btn-ghost">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    بازگشت به صفحه اصلی
+                </a>
+
+                <p class="summary-note">
+                    <span aria-hidden="true">🔒</span> پرداخت امن و مطمئن
+                </p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+         Scripts
+         ============================================================ -->
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/mock-data.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/checkout.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>سبد خرید | فروشگاه لوازم یدکی اکبری</title>
+    <meta name="description" content="سبد خرید فروشگاه لوازم یدکی اکبری — مرور محصولات انتخابی و ثبت سفارش." />
+    <meta name="theme-color" content="#0b0b12" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://example.com/cart.html" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/cart.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png" />
+</head>
+<body class="cart-body">
+
+    <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+    <!-- ============================================================
+         Header / Navbar
+         ============================================================ -->
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <a href="index.html" class="logo-brand" aria-label="صفحه اصلی فروشگاه اکبری">
+                <div class="logo">
+                    <img src="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png"
+                        alt="لوگوی فروشگاه لوازم یدکی اکبری"
+                        width="50" height="50" />
+                </div>
+                <span class="logo-text">فروشگاه لوازم یدکی اکبری</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="#">پیگیری سفارشات</a></li>
+                    <li class="cart-item">
+                        <a href="cart.html" class="cart-link" aria-label="سبد خرید">
+                            <span class="cart-icon" aria-hidden="true">🛒</span>
+                            <span class="cart-text">سبد خرید</span>
+                            <span class="cart-badge" data-cart-badge aria-live="polite">۰</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburgerBtn"
+                    aria-label="باز کردن منو"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- ============================================================
+         Main
+         ============================================================ -->
+    <main class="cart-page" id="main">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <ol>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="products.html">همه محصولات</a></li>
+                <li aria-current="page">سبد خرید</li>
+            </ol>
+        </nav>
+
+        <!-- Header -->
+        <section class="cart-header">
+            <h1>سبد خرید</h1>
+            <p>مروری بر محصولات انتخابی شما</p>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-cart" id="emptyCart" hidden>
+            <div class="empty-cart-icon" aria-hidden="true">🛒</div>
+            <h2>سبد خرید شما خالی است</h2>
+            <p>هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p>
+            <a href="products.html" class="btn-primary">
+                مشاهده محصولات
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Cart Layout -->
+        <div class="cart-layout" id="cartLayout" hidden>
+
+            <!-- ستون لیست -->
+            <section class="cart-items-column" aria-label="محصولات سبد خرید">
+                <div class="cart-items-header">
+                    <span id="cartItemsCount">۰ محصول در سبد</span>
+                    <button type="button" class="clear-cart-btn" id="clearCartBtn" aria-label="پاک کردن کل سبد خرید">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                        </svg>
+                        <span>پاک کردن همه</span>
+                    </button>
+                </div>
+                <div class="cart-items" id="cartItems"></div>
+            </section>
+
+            <!-- خلاصه سفارش -->
+            <aside class="cart-summary" aria-label="خلاصه سفارش">
+                <h2 class="summary-title">خلاصه سفارش</h2>
+
+                <div class="summary-row">
+                    <span>تعداد کل اقلام</span>
+                    <span id="summaryTotalQty">۰</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>جمع کل اقلام</span>
+                    <span id="summarySubtotal">۰</span>
+                </div>
+                
+                <div class="summary-row summary-shipping-row">
+                    <span>هزینه ارسال و پست</span>
+                    <span id="summaryShipping">۰</span>
+                </div>
+                
+                <div class="summary-divider" aria-hidden="true"></div>
+                
+                <div class="summary-row summary-total-row">
+                    <span>مبلغ قابل پرداخت</span>
+                    <span id="summaryTotal">۰ تومان</span>
+                </div>
+
+                <button type="button" class="btn-submit" id="submitOrderBtn">
+                    ثبت سفارش
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </button>
+
+                <a href="products.html" class="btn-secondary">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M12 4l-1.41 1.41L4.83 11H20v2H4.83l5.76 5.59L9 20l-8-8z"/>
+                    </svg>
+                    ادامه خرید
+                </a>
+
+                <a href="index.html" class="btn-ghost">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    بازگشت به صفحه اصلی
+                </a>
+
+                <p class="summary-note">
+                    <span aria-hidden="true">🔒</span> پرداخت امن و مطمئن
+                </p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+         Scripts (ترتیب مهم است)
+         ============================================================ -->
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/mock-data.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/cart-page.js" defer></script>
+
+</body>
+</html>
