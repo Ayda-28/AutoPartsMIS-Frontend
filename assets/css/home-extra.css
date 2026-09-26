@@ -1,0 +1,702 @@
+/* ============================================================================
+   استایل صفحه اصلی — نسخه تمیز
+   ============================================================================ */
+
+/* ============================================================================
+   📸 بک‌گراندها — فقط این دو خط را پر کن
+   ============================================================================ */
+   :root {
+    /* 🖼️ عکس شماره ۱ — جستجوی خودرو، دسته‌بندی، چرا اکبری، تماس با ما */
+    --bg-group-1: url('../imgs/first-bg.png');
+
+    /* 🖼️ عکس شماره ۲ — پیشنهاد ویژه، تازه‌ترین محصولات */
+    --bg-group-2: url('../imgs/second-bg.png');
+}
+
+/* ============================================================================
+   1) Navbar — ثابت، تیره، همیشه یکسان
+   ============================================================================ */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #0b0b12 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    transition: none !important;
+}
+
+.navbar.scrolled,
+.navbar.solid,
+.navbar.active,
+.navbar.is-scrolled {
+    background: #0b0b12 !important;
+    backdrop-filter: none !important;
+}
+
+main#main {
+    padding-top: 72px;
+}
+
+@media (max-width: 768px) {
+    main#main { padding-top: 64px; }
+}
+
+html, body {
+    background: #0b0b12;
+    color: #fff;
+}
+
+/* ============================================================================
+   2) کارت‌های برند — هم‌اندازه و کوچک‌تر
+   ============================================================================ */
+.brands-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.9rem !important;
+    max-width: 560px !important;
+    margin: 1.5rem auto 1rem !important;
+}
+
+.brand-card {
+    padding: 1rem 0.75rem !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: auto !important;
+}
+
+.brand-card .name {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 500px) {
+    .brands-grid {
+        gap: 0.6rem !important;
+        max-width: 100% !important;
+    }
+    .brand-card { padding: 0.85rem 0.5rem !important; }
+    .brand-card .name { font-size: 0.95rem !important; }
+}
+
+/* ============================================================================
+   3) چیپ مدل‌های خودرو در Hero
+   ============================================================================ */
+.models-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 720px;
+    margin: 1.5rem auto 1.75rem;
+    padding: 0 1rem;
+}
+
+.models-chips-label {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+}
+
+.model-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all .18s ease;
+    white-space: nowrap;
+}
+.model-chip:hover {
+    background: rgba(245, 166, 35, 0.12);
+    border-color: rgba(245, 166, 35, 0.5);
+    color: #f5a623;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .models-chips {
+        gap: 0.4rem;
+        margin: 1rem auto 1.25rem;
+    }
+    .model-chip {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.7rem;
+    }
+    .models-chips-label {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.35rem;
+    }
+}
+
+/* ============================================================================
+   4) ظرف بخش‌های اضافی
+   ============================================================================ */
+.home-extras {
+    background: #0b0b12;
+    color: #ffffff;
+    padding-bottom: 2rem;
+    position: relative;
+    isolation: isolate;
+}
+
+.home-extras * { box-sizing: border-box; }
+
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.home-section {
+    position: relative;
+    isolation: isolate;
+    padding: 3rem 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.home-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 11, 18, 0.55) 0%,
+        rgba(11, 11, 18, 0.65) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.home-section-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0 0 1.25rem;
+    color: #ffffff;
+}
+
+.home-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+}
+.home-section-header .home-section-title { margin-bottom: 0; }
+
+.home-section-link {
+    color: #f5a623;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity .2s;
+}
+.home-section-link:hover { opacity: 0.75; }
+
+/* ============================================================================
+   5) اعمال بک‌گراندها — دو گروه
+   ============================================================================ */
+.home-section.carsearch-section,
+.home-section.categories-section,
+.home-section.trust-section,
+.home-section.contact-section {
+    background-image: var(--bg-group-1);
+}
+
+.home-section.featured-section,
+.home-section.newest-section {
+    background-image: var(--bg-group-2);
+}
+
+/* z-index بالاتر برای dropdown جستجو */
+.home-section.carsearch-section {
+    z-index: 20;
+}
+
+/* ============================================================================
+   6) جستجوی خودرو
+   ============================================================================ */
+.home-car-search {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.home-car-search input {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color .2s, background .2s;
+}
+.home-car-search input::placeholder { color: rgba(255, 255, 255, 0.35); }
+.home-car-search input:focus {
+    outline: none;
+    border-color: rgba(245, 166, 35, 0.6);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.home-car-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0; right: 0;
+    background: #14141c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 100;
+    text-align: right;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232, 168, 56, 0.4) transparent;
+}
+.home-car-suggestions::-webkit-scrollbar { width: 6px; }
+.home-car-suggestions::-webkit-scrollbar-thumb {
+    background: rgba(232, 168, 56, 0.4);
+    border-radius: 3px;
+}
+
+.home-car-suggestions .home-car-suggestion {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 0.75rem 1.1rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background .15s;
+}
+.home-car-suggestion:hover {
+    background: rgba(245, 166, 35, 0.08);
+    color: #f5a623;
+}
+.home-car-suggestion:last-child { border-bottom: none; }
+
+/* ============================================================================
+   7) دسته‌بندی‌ها
+   ============================================================================ */
+.home-categories {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+}
+
+.home-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.05rem 0.6rem;
+    background: rgba(20, 20, 28, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #ffffff;
+    backdrop-filter: blur(6px);
+    transition: transform .18s, border-color .18s, background .18s;
+    overflow: hidden;
+}
+.home-category:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 166, 35, 0.5);
+    background: rgba(30, 30, 40, 0.85);
+}
+
+.home-category-icon { font-size: 1.7rem; margin-bottom: 0.5rem; }
+.home-category-name { font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+
+.home-category-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    margin-bottom: 0.6rem;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    transition: transform .18s ease;
+}
+.home-category:hover .home-category-img {
+    transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+    .home-category-img { width: 44px; height: 44px; }
+}
+
+/* ============================================================================
+   8) گرید محصولات
+   ============================================================================ */
+.home-products-grid {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+.home-product-card {
+    position: relative;
+    background: rgba(20, 20, 28, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(6px);
+    transition: transform .18s, border-color .18s, background .18s;
+}
+.home-product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 166, 35, 0.5);
+    background: rgba(30, 30, 40, 0.85);
+}
+
+.home-product-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    text-decoration: none;
+}
+
+.home-product-image {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+.home-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.home-product-image .home-product-emoji { font-size: 3rem; opacity: 0.8; }
+
+.home-product-info {
+    padding: 0.9rem 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.home-product-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+}
+
+.home-product-cat { font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); }
+.home-product-price {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f5a623;
+}
+
+.home-empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 2rem 0;
+    font-size: 0.95rem;
+}
+
+/* ---------- دکمه سبد خرید داخل کارت محصول ---------- */
+.home-product-actions {
+    position: relative;
+    z-index: 3;
+    margin-top: 0.6rem;
+    display: flex;
+    justify-content: center;
+}
+
+.home-product-actions .add-to-cart {
+    width: 100%;
+    padding: 0.55rem 1rem;
+    background: linear-gradient(135deg, #e8a838, #d4922a);
+    color: #0b0b12;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, background .18s;
+}
+.home-product-actions .add-to-cart:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(232, 168, 56, 0.35);
+    background: linear-gradient(135deg, #f5c842, #e8a838);
+}
+.home-product-actions .add-to-cart:active { transform: translateY(0); }
+.home-product-actions .add-to-cart:focus-visible {
+    outline: 2px solid #f5c842;
+    outline-offset: 3px;
+}
+
+.home-product-actions .qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 0.3rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(232, 168, 56, 0.4);
+    border-radius: 10px;
+}
+
+.home-product-actions .qty-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.home-product-actions .qty-btn:hover {
+    background: rgba(232, 168, 56, 0.2);
+    color: #f5c842;
+}
+.home-product-actions .qty-btn:focus-visible {
+    outline: 2px solid #f5c842;
+    outline-offset: 2px;
+}
+
+.home-product-actions .qty-count {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.home-product-actions .qty-trash { color: #ff8a8a; }
+.home-product-actions .qty-trash:hover {
+    background: rgba(255, 100, 100, 0.2);
+    color: #ff6b6b;
+}
+
+@media (max-width: 600px) {
+    .home-product-actions .add-to-cart {
+        font-size: 0.78rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .home-product-actions .qty-btn { width: 28px; height: 28px; font-size: 0.9rem; }
+    .home-product-actions .qty-count { font-size: 0.85rem; }
+}
+
+/* ============================================================================
+   9) Trust
+   ============================================================================ */
+.home-trust-story {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+.home-trust-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.home-trust-card {
+    background: rgba(20, 20, 28, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: transform .18s, border-color .18s;
+}
+.home-trust-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 166, 35, 0.5);
+}
+
+.home-trust-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(245, 166, 35, 0.15);
+    color: #f5a623;
+    font-size: 1.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.home-trust-title { font-weight: 700; margin-bottom: 0.35rem; color: #ffffff; }
+.home-trust-text { color: rgba(255, 255, 255, 0.7); font-size: 0.88rem; line-height: 1.7; }
+
+/* ============================================================================
+   10) تماس
+   ============================================================================ */
+.home-contact-grid {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.home-contact-box {
+    background: rgba(20, 20, 28, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(6px);
+}
+
+.home-contact-box h3 {
+    color: #f5a623;
+    font-size: 0.95rem;
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+}
+
+.home-contact-box p {
+    color: #ffffff;
+    line-height: 1.9;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.home-contact-box a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color .2s;
+}
+.home-contact-box a:hover { color: #f5a623; }
+
+/* ============================================================================
+   11) اسکرول نرم + جبران ارتفاع navbar
+   ============================================================================ */
+html { scroll-behavior: smooth; }
+
+#about,
+#contact {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    #about,
+    #contact {
+        scroll-margin-top: 80px;
+    }
+}
+
+/* ============================================================================
+   12) سبد خرید موبایل — کنار همبرگر
+   ============================================================================ */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.cart-mobile {
+    display: none;
+    position: relative;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(232, 168, 56, 0.12);
+    border: 1px solid rgba(232, 168, 56, 0.35);
+    border-radius: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .25s, border-color .25s;
+    white-space: nowrap;
+}
+
+.cart-mobile .cart-icon {
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.cart-mobile .cart-badge {
+    background: #e8a838;
+    color: #0b0b12;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 20px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.cart-mobile:hover {
+    background: rgba(232, 168, 56, 0.22);
+    border-color: rgba(232, 168, 56, 0.6);
+}
+.cart-mobile:focus-visible {
+    outline: 2px solid #f5c842;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .cart-mobile {
+        display: inline-flex;
+    }
+}
+
+/* ============================================================================
+   13) Responsive
+   ============================================================================ */
+@media (max-width: 768px) {
+    .page,
+    .home-section {
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-section { padding: 2rem 0; }
+    .home-section-title { font-size: 1.2rem; }
+    .home-products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .home-categories { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+}

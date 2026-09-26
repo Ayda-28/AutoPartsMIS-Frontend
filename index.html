@@ -7,7 +7,6 @@
     <title>فروشگاه لوازم یدکی اکبری | قطعات اصلی پراید، پژو و تیبا</title>
     <meta name="description" content="خرید آنلاین لوازم یدکی اصلی پراید، پژو و تیبا با ضمانت اصالت و گارانتی. تأمین‌کننده انواع قطعات موتور، ترمز، تعلیق و بدنه." />
     <meta name="theme-color" content="#0b0b12" />
-    <!-- TODO: بعد از راه‌اندازی دامنه، این آدرس را جایگزین کنید -->
     <link rel="canonical" href="https://example.com/" />
 
     <meta property="og:type" content="website" />
@@ -31,6 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/home-extra.css" />
     <link rel="icon" type="image/png" href="assets/imgs/file_00000000898c81f48c44cb7d01e07cbd.png" />
 
     <!-- Structured Data — Store -->
@@ -52,7 +52,7 @@
     }
     </script>
 
-    <!-- WebSite + SearchAction (Sitelinks Searchbox) -->
+    <!-- WebSite + SearchAction -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -97,7 +97,7 @@
                             <li><a href="products.html?category=روغن، فیلتر و مصرفی‌ها">روغن، فیلتر و مصرفی‌ها</a></li>
                             <li><a href="products.html?category=لنت و دیسک ترمز">لنت و دیسک ترمز</a></li>
                             <li><a href="products.html?category=کمک فنر و فنر">کمک فنر و فنر</a></li>
-                            <li><a href="products.html?category=رق خودرو (باتری، دینام، استارت)ب">برق خودرو (باتری، دینام، استارت)</a></li>
+                            <li><a href="products.html?category=برق خودرو (باتری، دینام، استارت)">برق خودرو (باتری، دینام، استارت)</a></li>
                             <li><a href="products.html?category=تسمه و واترپمپ">تسمه و واترپمپ</a></li>
                             <li><a href="products.html?category=کلاچ و گیربکس">کلاچ و گیربکس</a></li>
                             <li><a href="products.html?category=کولر و بخاری">کولر و بخاری</a></li>
@@ -106,6 +106,8 @@
                         </ul>
                     </li>
                     <li><a href="#">پیگیری سفارشات</a></li>
+                    <li><a href="index.html#about">درباره ما</a></li>
+                    <li><a href="index.html#contact">تماس با ما</a></li>
                     <li class="cart-item">
                         <a href="cart.html" class="cart-link" aria-label="سبد خرید">
                             <span class="cart-icon" aria-hidden="true">🛒</span>
@@ -116,18 +118,28 @@
                 </ul>
             </nav>
 
-            <button class="hamburger" id="hamburgerBtn"
-                    aria-label="باز کردن منو"
-                    aria-expanded="false"
-                    aria-controls="navMenu">
-                <span></span><span></span><span></span>
-            </button>
+            <!-- سبد موبایل + همبرگر -->
+            <div class="navbar-actions">
+                <a href="cart.html" class="cart-mobile" aria-label="سبد خرید">
+                    <span class="cart-icon" aria-hidden="true">🛒</span>
+                    <span class="cart-badge" data-cart-badge aria-live="polite">۰</span>
+                </a>
+
+                <button class="hamburger" id="hamburgerBtn"
+                        aria-label="باز کردن منو"
+                        aria-expanded="false"
+                        aria-controls="navMenu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
 
         </div>
     </header>
     <!-- end nav -->
 
     <main id="main">
+
+        <!-- Hero -->
         <section class="page" aria-labelledby="heroTitle">
 
             <h1 class="brand" id="heroTitle">
@@ -139,13 +151,32 @@
 
             <p class="subtitle">
                 تأمین‌کننده انواع قطعات <strong>اصلی</strong> و <strong>باکیفیت</strong>
-                برای پراید، پژو و تیبا
+                برای پراید، پژو، تیبا، سمند، دنا و سایر خودروهای ایرانی
             </p>
 
             <div class="brands-grid">
                 <a href="products.html?car=پراید" class="brand-card"><span class="name">پراید</span></a>
-                <a href="products.html?car=پژو" class="brand-card"><span class="name">پژو</span></a>
-                <a href="products.html?car=تیبا" class="brand-card"><span class="name">تیبا</span></a>
+                <a href="products.html?car=پژو"   class="brand-card"><span class="name">پژو</span></a>
+                <a href="products.html?car=تیبا"  class="brand-card"><span class="name">تیبا</span></a>
+            </div>
+
+            <div class="models-chips" aria-label="سایر مدل‌های پشتیبانی‌شده">
+                <span class="models-chips-label">و همچنین:</span>
+                <a href="products.html?car=شاهین"     class="model-chip">شاهین</a>
+                <a href="products.html?car=پژو ۲۰۶"   class="model-chip">پژو ۲۰۶</a>
+                <a href="products.html?car=پژو ۲۰۷"   class="model-chip">پژو ۲۰۷</a>
+                <a href="products.html?car=پژو پارس"  class="model-chip">پژو پارس</a>
+                <a href="products.html?car=پژو ۴۰۵"   class="model-chip">پژو ۴۰۵</a>
+                <a href="products.html?car=سمند"      class="model-chip">سمند</a>
+                <a href="products.html?car=دنا"       class="model-chip">دنا</a>
+                <a href="products.html?car=دنا پلاس"  class="model-chip">دنا پلاس</a>
+                <a href="products.html?car=رانا"      class="model-chip">رانا</a>
+                <a href="products.html?car=ساینا"     class="model-chip">ساینا</a>
+                <a href="products.html?car=کوییک"     class="model-chip">کوییک</a>
+                <a href="products.html?car=تیبا ۲"    class="model-chip">تیبا ۲</a>
+                <a href="products.html?car=پراید ۱۳۱" class="model-chip">پراید ۱۳۱</a>
+                <a href="products.html?car=پراید ۱۳۲" class="model-chip">پراید ۱۳۲</a>
+                <a href="products.html?car=آریسان"    class="model-chip">آریسان</a>
             </div>
 
             <a href="products.html" class="btn-cta">
@@ -160,11 +191,99 @@
             </div>
 
         </section>
+
+        <!-- بخش‌های اضافی -->
+        <div class="home-extras">
+
+            <!-- جستجوی خودرو -->
+            <section class="home-section carsearch-section" aria-labelledby="carSearchTitle">
+                <div class="home-container">
+                    <h2 class="home-section-title" id="carSearchTitle">خودروی خود را انتخاب کنید</h2>
+                    <div class="home-car-search">
+                        <input
+                            type="text"
+                            id="carSearchInput"
+                            placeholder="مثلاً: پراید ۱۳۱ یا پژو ۲۰۶..."
+                            autocomplete="off"
+                            aria-label="جستجوی خودرو"
+                        />
+                        <div id="carSuggestions" class="home-car-suggestions" hidden></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- دسته‌بندی‌ها -->
+            <section class="home-section categories-section" aria-labelledby="categoriesTitle">
+                <div class="home-container">
+                    <h2 class="home-section-title" id="categoriesTitle">دسته‌بندی محصولات</h2>
+                    <div id="categoriesGrid" class="home-categories"></div>
+                </div>
+            </section>
+
+            <!-- پیشنهاد ویژه -->
+            <section class="home-section featured-section" aria-labelledby="featuredTitle">
+                <div class="home-container">
+                    <div class="home-section-header">
+                        <h2 class="home-section-title" id="featuredTitle">پیشنهاد ویژه فروشگاه</h2>
+                        <a href="products.html" class="home-section-link">مشاهده همه ←</a>
+                    </div>
+                    <div id="featuredGrid" class="home-products-grid"></div>
+                </div>
+            </section>
+
+            <!-- تازه‌ترین محصولات -->
+            <section class="home-section newest-section" aria-labelledby="newestTitle">
+                <div class="home-container">
+                    <div class="home-section-header">
+                        <h2 class="home-section-title" id="newestTitle">تازه‌ترین محصولات</h2>
+                        <a href="products.html" class="home-section-link">مشاهده همه ←</a>
+                    </div>
+                    <div id="newestGrid" class="home-products-grid"></div>
+                </div>
+            </section>
+
+            <!-- چرا ما -->
+            <section class="home-section trust-section home-trust" id="about" aria-labelledby="trustTitle">
+                <div class="home-container">
+                    <h2 class="home-section-title" id="trustTitle">چرا فروشگاه اکبری؟</h2>
+                    <p class="home-trust-story" data-about="story"></p>
+                    <div id="trustGrid" class="home-trust-grid"></div>
+                </div>
+            </section>
+
+            <!-- تماس -->
+            <section class="home-section contact-section home-contact" id="contact" aria-labelledby="contactTitle">
+                <div class="home-container">
+                    <h2 class="home-section-title" id="contactTitle">تماس با ما</h2>
+                    <div class="home-contact-grid">
+                        <div class="home-contact-box">
+                            <h3>آدرس فروشگاه حضوری</h3>
+                            <p data-contact="address">—</p>
+                        </div>
+                        <div class="home-contact-box">
+                            <h3>تلفن تماس</h3>
+                            <p>
+                                <a data-contact="phone" data-contact-link="phone" href="tel:">—</a>
+                            </p>
+                        </div>
+                        <div class="home-contact-box">
+                            <h3>ساعات کاری</h3>
+                            <p data-contact="workingHours">—</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
     </main>
 
     <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/mock-data.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
     <script src="assets/js/cart.js" defer></script>
     <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
 
 </body>
 </html>

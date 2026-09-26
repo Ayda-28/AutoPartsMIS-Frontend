@@ -80,15 +80,23 @@
         });
     }
 
-    /* ---------- Cart Badge ---------- */
-    function initCartBadge() {
-        const badges = document.querySelectorAll('[data-cart-badge]');
-        if (!badges.length || !window.IkriCart) return;
-        window.IkriCart.subscribe(function () {
-            const total = window.IkriCart.getTotalCount();
-            badges.forEach(b => { b.textContent = window.IkriUtil.toFa(total); });
-        });
-    }
+        /* ---------- Cart Badge ---------- */
+        function initCartBadge() {
+            const badges = document.querySelectorAll('[data-cart-badge]');
+            if (!badges.length || !window.IkriCart) return;
+    
+            function syncBadges() {
+                const total = window.IkriCart.getTotalCount();
+                const faNum = window.IkriUtil.toFa(total);
+                badges.forEach(b => { b.textContent = faNum; });
+            }
+    
+            // اولیه
+            syncBadges();
+    
+            // هر بار سبد تغییر کند
+            window.IkriCart.subscribe(syncBadges);
+        }
 
     function init() {
         initNav();
