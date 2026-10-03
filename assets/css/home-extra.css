@@ -700,3 +700,70 @@ html { scroll-behavior: smooth; }
     .home-products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
     .home-categories { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
 }
+
+/* ============================================================================
+   قیمت با تخفیف
+   ============================================================================ */
+
+/* ---------- کارت محصول در گرید (home + products) ---------- */
+.product-price-box,
+.home-product-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    align-items: flex-start;
+}
+
+/* قیمت قدیمی — با خط روی آن */
+.price-old,
+.old-price {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+    text-decoration-thickness: 1.5px;
+}
+
+/* قیمت جدید */
+.price-new,
+.new-price {
+    color: #f5a623;
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+/* در کارت‌های صفحه اصلی */
+.home-product-price-box .price-new {
+    font-size: 0.95rem;
+}
+
+.home-product-price-box .price-old {
+    font-size: 0.75rem;
+}
+
+/* ---------- صفحه جزئیات محصول ---------- */
+.pd-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pd-price-old {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+    text-decoration-thickness: 2px;
+}
+
+.pd-price-new {
+    color: #f5a623;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}

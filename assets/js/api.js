@@ -14,10 +14,6 @@
 
     /* ============================================================
        Normalize — تبدیل Product از شکل Backend به شکل UI
-       Backend: {id, name, description, price, stockQuantity,
-                 imageUrl, categoryId, categoryName}
-       UI:      {id, name, description, price, stockQuantity,
-                 category, categoryId, images[], ...}
        ============================================================ */
     function normalizeProduct(p) {
         if (!p) return null;
@@ -26,6 +22,7 @@
             name: p.name || '',
             description: p.description || '',
             price: Number(p.price) || 0,
+            originalPrice: p.originalPrice ? Number(p.originalPrice) : null,
             stockQuantity: p.stockQuantity ?? 0,
 
             category:   p.categoryName || '',
@@ -34,8 +31,7 @@
             imageUrl: p.imageUrl || null,
             images:   p.imageUrl ? [p.imageUrl] : [],
 
-            // فیلدهایی که Backend فعلاً ندارد — با مقدار خالی پر می‌کنیم
-            // تا products.js / product.js / cart-page.js کرش نکند
+            // فیلدهایی که Backend فعلاً ندارد
             slug: null,
             sku: null,
             mpn: null,
@@ -43,7 +39,10 @@
             carType: [],
             carModels: '',
             specs: {},
-            emoji: '🔧'
+            emoji: '🔧',
+
+            isFeatured: p.isFeatured ?? false,
+            dateAdded:  p.dateAdded  || null
         };
     }
 
@@ -90,71 +89,102 @@
         }
 
         const response = await request(buildUrl(cfg.endpoints.publicProducts));
-
-        // Backend یک Page برمی‌گرداند: {content: [...], ...}
         const list = response?.content ?? [];
-
         _productsCache = list.map(normalizeProduct);
         return _productsCache;
     }
 
     async function getProductById(id) {
+        if (!id) return null;
+
         if (cfg.useMockData) {
             return (mock.products || []).find(p => String(p.id) === String(id)) || null;
         }
-        const raw = await request(buildUrl(cfg.endpoints.publicProductById, { id }));
-        return normalizeProduct(raw);
+
+        try {
+            const raw = await request(buildUrl(cfg.endpoints.publicProductById, { id }));
+            return normalizeProduct(raw);
+        } catch (e) {
+            console.warn('[API] getProductById failed:', e);
+            return null;
+        }
     }
 
     /* ============================================================
-       دسته‌بندی و خودرو
-       Backend فعلاً endpoint عمومی برای این‌ها ندارد.
-       راه‌حل: از لیست محصولات استخراج می‌کنیم.
+       محصول با slug
+       ============================================================ */
+    async function getProductBySlug(slug) {
+        if (!slug) return null;
+
+        if (cfg.useMockData) {
+            return (mock.products || []).find(p => p.slug === slug) || null;
+        }
+
+        if (!cfg.endpoints.publicProductBySlug) return null;
+
+        try {
+            const raw = await request(buildUrl(cfg.endpoints.publicProductBySlug, { slug }));
+            return normalizeProduct(raw);
+        } catch (e) {
+            console.warn('[API] getProductBySlug failed:', e);
+            return null;
+        }
+    }
+
+    /* ============================================================
+       دسته‌بندی — منبع اصلی config.js
        ============================================================ */
     async function getCategories(force = false) {
         if (_categoriesCache && !force) return _categoriesCache;
 
+        // منبع اصلی: config.js
+        if (cfg.categories && cfg.categories.length) {
+            _categoriesCache = cfg.categories.map(c =>
+                typeof c === 'string' ? c : c.name
+            );
+            return _categoriesCache;
+        }
+
+        // Fallback: از mock
         if (cfg.useMockData) {
             _categoriesCache = (mock.categories || []).slice();
             return _categoriesCache;
         }
 
-        // از محصولات استخراج کن — چون Backend public categories ندارد
+        // از محصولات استخراج کن
         try {
             const products = await getProducts();
-            const map = new Map();
-            products.forEach(p => {
-                if (p.categoryId != null && !map.has(p.categoryId)) {
-                    map.set(p.categoryId, {
-                        id: p.categoryId,
-                        name: p.category || 'دسته‌بندی ' + p.categoryId
-                    });
-                }
-            });
-            _categoriesCache = Array.from(map.values());
+            const set = new Set();
+            products.forEach(p => { if (p.category) set.add(p.category); });
+            _categoriesCache = Array.from(set);
         } catch (e) {
-            console.warn('[API] getCategories fallback failed:', e);
             _categoriesCache = [];
         }
         return _categoriesCache;
     }
 
+    /* ============================================================
+       خودروها — منبع اصلی config.js
+       ============================================================ */
     async function getCars(force = false) {
         if (_carsCache && !force) return _carsCache;
+
+        if (cfg.carModels && cfg.carModels.length) {
+            _carsCache = cfg.carModels.slice();
+            return _carsCache;
+        }
 
         if (cfg.useMockData) {
             _carsCache = (mock.cars || []).slice();
             return _carsCache;
         }
 
-        // Backend endpoint cars ندارد → آرایه خالی
         _carsCache = [];
         return _carsCache;
     }
 
     /* ============================================================
-    URL صفحه محصول
-    Backend فعلاً slug ندارد → با id کار می‌کنیم
+       URL صفحه محصول
        ============================================================ */
     function productUrl(product) {
         if (!product) return 'products.html';
@@ -164,15 +194,18 @@
         return 'product.html?id=' + encodeURIComponent(product.id);
     }
 
-    /* ---------- Canonical URL کامل ---------- */
     function productCanonical(product) {
         if (!product) return cfg.baseUrl + '/products.html';
         return cfg.baseUrl + '/' + productUrl(product);
     }
 
+    /* ============================================================
+       Export
+       ============================================================ */
     return {
         getProducts,
         getProductById,
+        getProductBySlug,
         getCategories,
         getCars,
         productUrl,

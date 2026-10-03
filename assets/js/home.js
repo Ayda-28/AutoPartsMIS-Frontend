@@ -154,20 +154,36 @@
        ============================================================ */
     function productCardHTML(p) {
         const url = Api.productUrl(p);
+
         const img = (p.images && p.images[0])
             ? `<img src="${U.escapeHtml(p.images[0])}" alt="${U.escapeHtml(p.name)}" loading="lazy" />`
             : `<span class="home-product-emoji" aria-hidden="true">${U.escapeHtml(p.emoji || '🔧')}</span>`;
+
+        // ---------- قیمت با تخفیف (بدون بج درصد) ----------
+        let priceHTML;
+
+        if (p.originalPrice && p.originalPrice > p.price) {
+            priceHTML = `
+                <div class="home-product-price-box">
+                    <span class="price-old">${U.formatPrice(p.originalPrice)}</span>
+                    <span class="price-new">${U.formatPrice(p.price)}</span>
+                </div>`;
+        } else {
+            priceHTML = `<span class="home-product-price">${U.formatPrice(p.price)}</span>`;
+        }
 
         return `
             <article class="home-product-card">
                 <a class="home-product-card-link" href="${U.escapeHtml(url)}" aria-label="${U.escapeHtml(p.name)}"></a>
 
-                <div class="home-product-image">${img}</div>
+                <div class="home-product-image">
+                    ${img}
+                </div>
 
                 <div class="home-product-info">
                     <h3 class="home-product-name">${U.escapeHtml(p.name)}</h3>
                     <span class="home-product-cat">${U.escapeHtml(p.category || '')}</span>
-                    <span class="home-product-price">${U.formatPrice(p.price)}</span>
+                    ${priceHTML}
 
                     <div class="home-product-actions" data-product-id="${p.id}">
                         ${getActionHTML(p.id)}
@@ -188,15 +204,26 @@
         try {
             const products = await Api.getProducts();
 
+            // ---------- پیشنهاد ویژه: isFeatured = true، مرتب بر اساس تاریخ ----------
             if (featuredGrid) {
-                const featured = products.slice(0, 4);
+                const featured = products
+                    .filter(p => p.isFeatured)
+                    .slice()
+                    .sort((a, b) => String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')))
+                    .slice(0, 4);
+
                 featuredGrid.innerHTML = featured.length
                     ? featured.map(productCardHTML).join('')
                     : '<p class="home-empty-msg">به‌زودی محصولات ویژه اضافه می‌شوند.</p>';
             }
 
+            // ---------- تازه‌ترین: ۸ محصول آخر بر اساس dateAdded ----------
             if (newestGrid) {
-                const newest = products.slice(0, 8);
+                const newest = products
+                    .slice()
+                    .sort((a, b) => String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')))
+                    .slice(0, 8);
+
                 newestGrid.innerHTML = newest.length
                     ? newest.map(productCardHTML).join('')
                     : '<p class="home-empty-msg">هنوز محصولی اضافه نشده.</p>';

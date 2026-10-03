@@ -1,5 +1,5 @@
 /* ============================================================================
-   صفحه اختصاصی محصول
+   صفحه جزئیات محصول
    ============================================================================ */
    (function () {
     'use strict';
@@ -9,21 +9,19 @@
     const Cart = window.IkriCart;
     const cfg  = window.SITE_CONFIG;
 
-    /* ---------- DOM ---------- */
     const page = document.querySelector('[data-product-page]');
     if (!page) return;
 
-    const els = {
-        breadcrumbName: document.getElementById('breadcrumbName'),
-        category:       document.getElementById('productCategory'),
-        title:          document.getElementById('productTitle'),
-        price:          document.getElementById('productPrice'),
-        cars:           document.getElementById('productCars'),
-        carsModels:     document.getElementById('productCarsModels'),
-        desc:           document.getElementById('productDesc'),
-        specs:          document.getElementById('productSpecs'),
-        specsSection:   document.getElementById('productSpecsSection'),
-        actions:        document.getElementById('productActions'),
+    if (!U || !Api || !Cart || !cfg) {
+        console.error('[product.js] prerequisites missing');
+        return;
+    }
+
+    /* ---------- DOM ---------- */
+    const el = {
+        loading:      document.getElementById('productLoading'),
+        content:      document.getElementById('productContent'),
+        breadcrumb:   document.getElementById('breadcrumbName'),
 
         gallerySlide:   document.getElementById('gallerySlide'),
         galleryThumbs:  document.getElementById('galleryThumbs'),
@@ -31,406 +29,313 @@
         galleryPrev:    document.getElementById('galleryPrev'),
         galleryNext:    document.getElementById('galleryNext'),
 
+        category:     document.getElementById('productCategory'),
+        title:        document.getElementById('productTitle'),
+        shortdesc:    document.getElementById('productShortDesc'),
+        cars:         document.getElementById('productCars'),
+        carsModels:   document.getElementById('productCarsModels'),
+        price:        document.getElementById('productPrice'),
+        actions:      document.getElementById('productActions'),
+        meta:         document.getElementById('productMeta'),
+
+        desc:           document.getElementById('productDesc'),
+        specs:          document.getElementById('productSpecs'),
+        specsSection:   document.getElementById('productSpecsSection'),
+
         related:        document.getElementById('relatedGrid'),
-        relatedSection: document.getElementById('relatedSection'),
-
-        metaDesc:       document.querySelector('meta[name="description"]'),
-        canonical:      document.querySelector('link[rel="canonical"]'),
-        ogTitle:        document.querySelector('meta[property="og:title"]'),
-        ogDesc:         document.querySelector('meta[property="og:description"]'),
-        ogImage:        document.querySelector('meta[property="og:image"]'),
-        ogUrl:          document.querySelector('meta[property="og:url"]'),
-        twitterTitle:   document.querySelector('meta[name="twitter:title"]'),
-        twitterDesc:    document.querySelector('meta[name="twitter:description"]'),
-        twitterImage:   document.querySelector('meta[name="twitter:image"]'),
-        productPrice:   document.querySelector('meta[property="product:price:amount"]'),
-
-        jsonLd:         document.getElementById('productJsonLd'),
-        breadcrumbLd:   document.getElementById('breadcrumbJsonLd'),
-
-        loading:        document.getElementById('productLoading'),
-        content:        document.getElementById('productContent')
+        relatedSection: document.getElementById('relatedSection')
     };
 
     let product = null;
-    let currentImageIndex = 0;
+    let currentImg = 0;
 
     /* ============================================================
        Params
        ============================================================ */
     function getParams() {
-        const params = new URLSearchParams(window.location.search);
+        const p = new URLSearchParams(window.location.search);
         return {
-            id: params.get('id')
+            id:   p.get('id'),
+            slug: p.get('slug')
         };
-    }
-
-    /* ============================================================
-       ابزار
-       ============================================================ */
-    function absoluteUrl(url) {
-        if (!url) return '';
-        if (/^https?:\/\//i.test(url)) return url;
-        return cfg.baseUrl + (url.charAt(0) === '/' ? url : '/' + url);
-    }
-
-    function initBackButton() {
-        const backBtn = document.getElementById('backBtn');
-        if (!backBtn) return;
-
-        backBtn.addEventListener('click', function () {
-            const referrer = document.referrer;
-            const sameOrigin = referrer && referrer.indexOf(window.location.origin) === 0;
-
-            if (sameOrigin && window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = 'products.html';
-            }
-        });
     }
 
     /* ============================================================
        Gallery
        ============================================================ */
-    function renderGalleryImage() {
-        if (!product || !els.gallerySlide) return;
-
-        const images = (product.images && product.images.length > 0) ? product.images : [null];
-        if (currentImageIndex < 0) currentImageIndex = images.length - 1;
-        if (currentImageIndex >= images.length) currentImageIndex = 0;
-
-        const src = images[currentImageIndex];
-        if (src) {
-            els.gallerySlide.innerHTML =
-                `<img src="${U.escapeHtml(src)}" alt="${U.escapeHtml(product.name)} — تصویر ${currentImageIndex + 1}" />`;
-        } else {
-            els.gallerySlide.innerHTML =
-                `<span class="emoji-slide" aria-hidden="true">${U.escapeHtml(product.emoji || '')}</span>`;
-        }
-
-        if (els.galleryCounter) {
-            els.galleryCounter.textContent =
-                `${U.toFa(currentImageIndex + 1)} از ${U.toFa(images.length)}`;
-        }
-
-        const multiple = images.length > 1;
-        if (els.galleryPrev) els.galleryPrev.style.display = multiple ? '' : 'none';
-        if (els.galleryNext) els.galleryNext.style.display = multiple ? '' : 'none';
-
-        if (els.galleryThumbs) {
-            els.galleryThumbs.querySelectorAll('.gallery-thumb').forEach((th, i) => {
-                const active = i === currentImageIndex;
-                th.classList.toggle('active', active);
-                th.setAttribute('aria-current', active ? 'true' : 'false');
-            });
-        }
+    function getImages() {
+        if (product && product.images && product.images.length) return product.images;
+        return [null];   // fallback به ایموجی
     }
 
-    function buildGalleryThumbs() {
-        if (!els.galleryThumbs) return;
+    function renderGallery() {
+        const images = getImages();
+        if (currentImg < 0) currentImg = images.length - 1;
+        if (currentImg >= images.length) currentImg = 0;
 
-        const images = (product.images && product.images.length > 0) ? product.images : [null];
+        const src = images[currentImg];
+        if (src) {
+            el.gallerySlide.innerHTML =
+                `<img src="${U.escapeHtml(src)}" alt="${U.escapeHtml(product.name)}" />`;
+        } else {
+            el.gallerySlide.innerHTML =
+                `<span class="pd-emoji-slide" aria-hidden="true">${U.escapeHtml(product.emoji || '🔧')}</span>`;
+        }
 
-        els.galleryThumbs.innerHTML = images.map((src, i) => {
+        el.galleryCounter.textContent = `${U.toFa(currentImg + 1)} از ${U.toFa(images.length)}`;
+
+        const multi = images.length > 1;
+        el.galleryPrev.style.display = multi ? '' : 'none';
+        el.galleryNext.style.display = multi ? '' : 'none';
+
+        el.galleryThumbs.querySelectorAll('.pd-thumb').forEach((th, i) => {
+            th.classList.toggle('active', i === currentImg);
+        });
+    }
+
+    function buildThumbs() {
+        const images = getImages();
+
+        el.galleryThumbs.innerHTML = images.map((src, i) => {
             const inner = src
                 ? `<img src="${U.escapeHtml(src)}" alt="" loading="lazy" />`
-                : `<span class="emoji-slide" aria-hidden="true">${U.escapeHtml(product.emoji || '')}</span>`;
+                : `<span class="pd-emoji-slide">${U.escapeHtml(product.emoji || '🔧')}</span>`;
 
-            return `<button type="button" class="gallery-thumb${i === 0 ? ' active' : ''}"
-                        data-index="${i}"
-                        aria-label="نمایش تصویر ${i + 1}"
-                        aria-current="${i === 0 ? 'true' : 'false'}">${inner}</button>`;
+            return `<button type="button" class="pd-thumb${i === 0 ? ' active' : ''}"
+                            data-index="${i}"
+                            aria-label="تصویر ${i + 1}">${inner}</button>`;
         }).join('');
 
-        els.galleryThumbs.querySelectorAll('.gallery-thumb').forEach(th => {
+        el.galleryThumbs.querySelectorAll('.pd-thumb').forEach(th => {
             th.addEventListener('click', () => {
                 const idx = parseInt(th.dataset.index, 10);
                 if (isNaN(idx)) return;
-                currentImageIndex = idx;
-                renderGalleryImage();
+                currentImg = idx;
+                renderGallery();
             });
         });
     }
 
     /* ============================================================
-       Actions (سبد خرید)
+       Actions — سبد خرید
        ============================================================ */
     function getActionHTML() {
         const qty = Cart.getQty(product.id);
 
         if (qty === 0) {
-            return `<button type="button" class="add-to-cart btn-large" data-id="${product.id}">افزودن به سبد خرید</button>`;
+            return `<button type="button" class="pd-add-btn" data-id="${product.id}">
+                        افزودن به سبد خرید
+                    </button>`;
         }
 
         return `
-            <div class="qty-control qty-control-large" role="group" aria-label="کنترل تعداد">
-                <button type="button" class="qty-btn qty-plus"  data-id="${product.id}" aria-label="افزایش">+</button>
-                <span class="qty-count" aria-live="polite">${U.toFa(qty)}</span>
-                <button type="button" class="qty-btn qty-minus" data-id="${product.id}" aria-label="کاهش">−</button>
-                <button type="button" class="qty-btn qty-trash" data-id="${product.id}" aria-label="حذف از سبد">🗑</button>
+            <div class="pd-qty-control" role="group" aria-label="کنترل تعداد">
+                <button type="button" class="pd-qty-btn pd-qty-trash" data-id="${product.id}" aria-label="حذف">🗑</button>
+                <button type="button" class="pd-qty-btn pd-qty-minus" data-id="${product.id}" aria-label="کاهش">−</button>
+                <span class="pd-qty-count" aria-live="polite">${U.toFa(qty)}</span>
+                <button type="button" class="pd-qty-btn pd-qty-plus" data-id="${product.id}" aria-label="افزایش">+</button>
             </div>`;
     }
 
     function updateActions() {
-        if (!els.actions) return;
-        els.actions.innerHTML = getActionHTML();
+        el.actions.innerHTML = getActionHTML();
     }
 
     /* ============================================================
-       Render Product
+       Render
        ============================================================ */
     function renderProduct(p) {
         product = p;
-        const canonicalUrl = Api.productCanonical(p);
 
-        document.title = p.name + ' | ' + cfg.siteName;
+        document.title = p.name + ' | فروشگاه لوازم یدکی اکبری';
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', (p.description || p.name) + ' | فروشگاه اکبری');
 
-        const metaDescriptionText =
-            (p.description || p.name) + ' — خرید آنلاین با ضمانت اصالت.';
-        const ogDescriptionText = p.description || p.name;
+        if (el.breadcrumb) el.breadcrumb.textContent = p.name;
 
-        if (els.metaDesc)     els.metaDesc.setAttribute('content', metaDescriptionText);
-        if (els.canonical)    els.canonical.setAttribute('href', canonicalUrl);
+        // Category
+        el.category.textContent = p.category || 'دسته‌بندی نشده';
 
-        if (els.ogTitle)      els.ogTitle.setAttribute('content', p.name + ' | ' + cfg.siteName);
-        if (els.ogDesc)       els.ogDesc.setAttribute('content', ogDescriptionText);
-        if (els.ogUrl)        els.ogUrl.setAttribute('content', canonicalUrl);
+        // Title
+        el.title.textContent = p.name;
 
-        if (els.twitterTitle) els.twitterTitle.setAttribute('content', p.name + ' | ' + cfg.siteName);
-        if (els.twitterDesc)  els.twitterDesc.setAttribute('content', ogDescriptionText);
-
-        const ogImgAbsolute = absoluteUrl(p.images && p.images[0]);
-        if (els.ogImage && ogImgAbsolute)      els.ogImage.setAttribute('content', ogImgAbsolute);
-        if (els.twitterImage && ogImgAbsolute) els.twitterImage.setAttribute('content', ogImgAbsolute);
-
-        if (els.productPrice) {
-            els.productPrice.setAttribute('content', String(p.price * 10)); // تومان → ریال
+        // Short description
+        if (el.shortdesc) {
+            el.shortdesc.textContent = p.description || '';
         }
 
-        if (els.breadcrumbName) {
-            els.breadcrumbName.textContent = p.name;
-            els.breadcrumbName.setAttribute('aria-current', 'page');
+        // Cars chips
+        const cars = p.carType || [];
+        el.cars.innerHTML = cars.length
+            ? cars.map(c => `<span class="pd-car-chip">${U.escapeHtml(c)}</span>`).join('')
+            : '<span class="pd-car-chip" style="opacity:.5">نامشخص</span>';
+
+        // Car models
+        if (el.carsModels) {
+            el.carsModels.textContent = p.carModels
+                ? `تیپ‌های سازگار: ${p.carModels}`
+                : '';
         }
 
-        if (els.category) els.category.textContent = p.category || '';
-        if (els.title)    els.title.textContent    = p.name;
-        if (els.price)    els.price.innerHTML      = U.formatPrice(p.price);
-
-        if (els.cars) {
-            els.cars.innerHTML = (p.carType || [])
-                .map(c => `<span class="car-chip">${U.escapeHtml(c)}</span>`)
-                .join('');
+        // Price
+        if (p.originalPrice && p.originalPrice > p.price) {
+            const percent = Math.round((1 - p.price / p.originalPrice) * 100);
+            el.price.innerHTML = `
+                <span class="pd-price-old">${U.formatPrice(p.originalPrice)}</span>
+                <span class="pd-price-new">
+                    ${U.formatPrice(p.price)}
+                    <span class="pd-discount-percent">${U.toFa(percent)}٪ تخفیف</span>
+                </span>`;
+        } else {
+            el.price.innerHTML = U.formatPrice(p.price);
         }
 
-        if (els.carsModels) {
-            els.carsModels.textContent =
-                p.carModels ? `تیپ‌های سازگار: ${p.carModels}` : '';
+        // Meta (SKU/MPN)
+        const metaParts = [];
+        if (p.sku) metaParts.push(`<span>کد کالا: <strong>${U.escapeHtml(p.sku)}</strong></span>`);
+        if (p.mpn) metaParts.push(`<span>شماره فنی: <strong>${U.escapeHtml(p.mpn)}</strong></span>`);
+        el.meta.innerHTML = metaParts.join('');
+
+        // Description
+        const fullText = p.fullDesc || p.description || 'توضیحی برای این محصول ثبت نشده است.';
+        el.desc.textContent = fullText;
+
+        // Specs table
+        if (p.specs && Object.keys(p.specs).length > 0) {
+            el.specs.innerHTML = Object.entries(p.specs).map(([k, v]) =>
+                `<tr><th scope="row">${U.escapeHtml(k)}</th><td>${U.escapeHtml(v)}</td></tr>`
+            ).join('');
+            el.specsSection.hidden = false;
+        } else {
+            el.specsSection.hidden = true;
         }
 
-        if (els.desc) els.desc.textContent = p.fullDesc || p.description || '';
+        // Gallery
+        currentImg = 0;
+        buildThumbs();
+        renderGallery();
 
-        if (els.specs && els.specsSection) {
-            if (p.specs && Object.keys(p.specs).length > 0) {
-                els.specs.innerHTML =
-                    '<caption class="sr-only">مشخصات فنی ' + U.escapeHtml(p.name) + '</caption>'
-                    + Object.entries(p.specs)
-                        .map(([k, v]) =>
-                            `<tr><th scope="row">${U.escapeHtml(k)}</th><td>${U.escapeHtml(v)}</td></tr>`)
-                        .join('');
-                els.specsSection.style.display = '';
-            } else {
-                els.specsSection.style.display = 'none';
-            }
-        }
-
+        // Actions
         updateActions();
-        buildGalleryThumbs();
-        renderGalleryImage();
-        updateJsonLd(p);
-        updateBreadcrumbJsonLd(p);
     }
 
     /* ============================================================
-       JSON-LD Product
-       ============================================================ */
-    function updateJsonLd(p) {
-        if (!els.jsonLd) return;
-
-        const url = Api.productCanonical(p);
-        const validUntil = new Date(Date.now() + 365 * 24 * 3600 * 1000)
-            .toISOString().slice(0, 10);
-
-        const data = {
-            '@context': 'https://schema.org',
-            '@type': 'Product',
-            name: p.name,
-            description: p.fullDesc || p.description || '',
-            category: p.category,
-            sku: p.sku || String(p.id),
-            mpn: p.mpn || String(p.id),
-            mainEntityOfPage: url,
-            brand: {
-                '@type': 'Brand',
-                name: (p.specs && p.specs['برند']) || cfg.siteNameShort
-            },
-            offers: {
-                '@type': 'Offer',
-                priceCurrency: cfg.currency || 'IRR',
-                price: String(p.price * 10),
-                priceValidUntil: validUntil,
-                availability: 'https://schema.org/InStock',
-                url: url,
-                itemCondition: 'https://schema.org/NewCondition',
-                seller: {
-                    '@type': 'Organization',
-                    name: cfg.siteName
-                }
-            }
-        };
-
-        if (p.images && p.images.length > 0) {
-            data.image = p.images.map(absoluteUrl);
-        }
-
-        els.jsonLd.textContent = JSON.stringify(data);
-    }
-
-    /* ============================================================
-       JSON-LD Breadcrumb
-       ============================================================ */
-    function updateBreadcrumbJsonLd(p) {
-        if (!els.breadcrumbLd) return;
-
-        const url = Api.productCanonical(p);
-
-        const data = {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'خانه',        item: cfg.baseUrl + '/' },
-                { '@type': 'ListItem', position: 2, name: 'همه محصولات', item: cfg.baseUrl + '/products.html' },
-                { '@type': 'ListItem', position: 3, name: p.name,        item: url }
-            ]
-        };
-
-        els.breadcrumbLd.textContent = JSON.stringify(data);
-    }
-
-    /* ============================================================
-       Related Products
+       Related products
        ============================================================ */
     async function renderRelated() {
-        if (!els.related || !product) return;
+        if (!el.related || !product) return;
 
         try {
             const all = await Api.getProducts();
-
             const related = all
                 .filter(x => x.id !== product.id && x.category === product.category)
                 .slice(0, 4);
 
             if (related.length === 0) {
-                if (els.relatedSection) els.relatedSection.hidden = true;
+                el.relatedSection.hidden = true;
                 return;
             }
 
-            els.related.innerHTML = related.map(r => {
+            el.related.innerHTML = related.map(r => {
                 const url = Api.productUrl(r);
                 const img = (r.images && r.images[0])
                     ? `<img src="${U.escapeHtml(r.images[0])}" alt="${U.escapeHtml(r.name)}" loading="lazy" />`
-                    : `<span class="product-emoji" aria-hidden="true">${U.escapeHtml(r.emoji || '')}</span>`;
+                    : `<span class="pd-emoji-slide">${U.escapeHtml(r.emoji || '🔧')}</span>`;
 
                 return `
-                    <article class="product-card">
-                        <a class="product-card-link" href="${U.escapeHtml(url)}" aria-label="${U.escapeHtml(r.name)}"></a>
-                        <div class="product-image">${img}</div>
-                        <div class="product-info">
-                            <h3 class="product-name">${U.escapeHtml(r.name)}</h3>
-                            <div class="product-footer">
-                                <span class="product-price">${U.formatPrice(r.price)}</span>
-                            </div>
+                    <article class="pd-related-card">
+                        <a class="pd-related-link" href="${U.escapeHtml(url)}" aria-label="${U.escapeHtml(r.name)}"></a>
+                        <div class="pd-related-img">${img}</div>
+                        <div class="pd-related-info">
+                            <h3 class="pd-related-name">${U.escapeHtml(r.name)}</h3>
+                            <span class="pd-related-price">${U.formatPrice(r.price)}</span>
                         </div>
                     </article>`;
             }).join('');
-        } catch (_) {
-            if (els.relatedSection) els.relatedSection.hidden = true;
+        } catch (err) {
+            console.warn('[product] related failed:', err);
+            el.relatedSection.hidden = true;
         }
     }
 
     /* ============================================================
-       Events
+       Events — Gallery
        ============================================================ */
-    if (els.actions) {
-        els.actions.addEventListener('click', e => {
-            const btn = e.target.closest('button');
-            if (!btn || !btn.dataset.id) return;
-
-            const id = parseInt(btn.dataset.id, 10);
-            if (isNaN(id)) return;
-
-            if (btn.classList.contains('add-to-cart'))      Cart.add(id);
-            else if (btn.classList.contains('qty-plus'))    Cart.plus(id);
-            else if (btn.classList.contains('qty-minus'))   Cart.minus(id);
-            else if (btn.classList.contains('qty-trash'))   Cart.remove(id);
-
-            updateActions();
-        });
+    if (el.galleryPrev) {
+        el.galleryPrev.addEventListener('click', () => { currentImg--; renderGallery(); });
     }
-
-    if (els.galleryPrev) {
-        els.galleryPrev.addEventListener('click', () => { currentImageIndex--; renderGalleryImage(); });
-    }
-    if (els.galleryNext) {
-        els.galleryNext.addEventListener('click', () => { currentImageIndex++; renderGalleryImage(); });
+    if (el.galleryNext) {
+        el.galleryNext.addEventListener('click', () => { currentImg++; renderGallery(); });
     }
 
     document.addEventListener('keydown', e => {
         if (e.target.matches('input, textarea, select, [contenteditable]')) return;
-        if (e.key === 'ArrowRight')      { currentImageIndex++; renderGalleryImage(); }
-        else if (e.key === 'ArrowLeft')  { currentImageIndex--; renderGalleryImage(); }
+        if (e.key === 'ArrowRight') { currentImg--; renderGallery(); }
+        else if (e.key === 'ArrowLeft') { currentImg++; renderGallery(); }
+    });
+
+    /* ============================================================
+       Events — Add to cart
+       ============================================================ */
+    el.actions.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+
+        const id = parseInt(btn.dataset.id, 10);
+        if (!id) return;
+
+        if (btn.classList.contains('pd-add-btn'))       Cart.add(id);
+        else if (btn.classList.contains('pd-qty-plus'))  Cart.plus(id);
+        else if (btn.classList.contains('pd-qty-minus')) Cart.minus(id);
+        else if (btn.classList.contains('pd-qty-trash')) Cart.remove(id);
+        else return;
+
+        updateActions();
     });
 
     /* ============================================================
        Init
        ============================================================ */
     async function init() {
-        initBackButton();
+        const { id, slug } = getParams();
 
-        const { id } = getParams();
-
-        if (!id) {
+        if (!id && !slug) {
             window.location.replace('products.html');
             return;
         }
 
         try {
-            const p = await Api.getProductById(id);
+            let p = null;
+
+            // اول با slug امتحان کن (URL تمیزتر)، بعد با id
+            if (slug && Api.getProductBySlug) {
+                p = await Api.getProductBySlug(slug);
+            }
+            if (!p && id) {
+                p = await Api.getProductById(id);
+            }
 
             if (!p) {
-                if (els.loading) {
-                    els.loading.innerHTML =
-                        '<h2>محصول یافت نشد</h2>' +
-                        '<p>ممکن است محصول حذف شده باشد.</p>' +
-                        '<a href="products.html" class="btn-cta">بازگشت به لیست محصولات</a>';
+                if (el.loading) {
+                    el.loading.innerHTML = `
+                        <h2 style="color:#fff;margin-bottom:.5rem">محصول یافت نشد</h2>
+                        <p style="color:rgba(255,255,255,.6);margin-bottom:1rem">ممکن است محصول حذف شده باشد.</p>
+                        <a href="products.html" class="btn-cta">بازگشت به لیست محصولات</a>`;
                 }
                 return;
             }
 
-            if (els.loading) els.loading.hidden = true;
-            if (els.content) {
-                els.content.hidden = false;
-                els.content.removeAttribute('hidden'); // در برابر CSS مقاوم‌تر باش
-            }
+            if (el.loading) el.loading.hidden = true;
+            if (el.content) el.content.hidden = false;
 
             renderProduct(p);
             renderRelated();
         } catch (err) {
             console.error('[product.js] error:', err);
-            if (els.loading) {
-                els.loading.innerHTML =
-                    '<h2>خطا در بارگذاری محصول</h2>' +
-                    '<p>لطفاً دوباره تلاش کنید.</p>';
+            if (el.loading) {
+                el.loading.innerHTML = `
+                    <h2 style="color:#fff;margin-bottom:.5rem">خطا در بارگذاری</h2>
+                    <p style="color:rgba(255,255,255,.6)">لطفاً دوباره تلاش کنید.</p>`;
             }
         }
     }

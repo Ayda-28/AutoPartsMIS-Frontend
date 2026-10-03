@@ -11,7 +11,7 @@
     currency: 'IRR',
     priceRange: '$$',
 
-    /* ---------- اطلاعات تماس (اینجا پر کن) ---------- */
+    /* ---------- اطلاعات تماس ---------- */
     contact: {
         phone:        '031-00000000',
         phoneLink:    '+982100000000',
@@ -36,21 +36,21 @@
         ]
     },
 
-    /* ---------- دسته‌بندی‌ها (موقت - hardcode) ---------- */
-        /* ---------- دسته‌بندی‌ها (با عکس) ---------- */
-        categories: [
-            { slug: 'oil-filter', name: 'روغن، فیلتر و مصرفی‌ها', image: '/assets/imgs/oil.png' },   /* 🖼️ آدرس عکس */
-            { slug: 'brake',      name: 'لنت و دیسک ترمز',        image: '/assets/imgs/lent.png' },   /* 🖼️ */
-            { slug: 'suspension', name: 'کمک‌فنر و فنر',          image: '/assets/imgs/fanar.png' },   /* 🖼️ */
-            { slug: 'electrical', name: 'برق خودرو',              image: '/assets/imgs/bargh.png' },   /* 🖼️ */
-            { slug: 'belt',       name: 'تسمه و واترپمپ',         image: '/assets/imgs/tsme.png' },   /* 🖼️ */
-            { slug: 'clutch',     name: 'کلاچ و گیربکس',          image: '/assets/imgs/klch.png' },   /* 🖼️ */
-            { slug: 'cooling',    name: 'کولر و بخاری',           image: '/assets/imgs/kooler.png' },   /* 🖼️ */
-            { slug: 'exhaust',    name: 'اگزوز',                  image: '/assets/imgs/egzoz.png' },   /* 🖼️ */
-            { slug: 'other',      name: 'متفرقه',                 image: '/assets/imgs/ext.png' }    /* 🖼️ */
-        ],
+    /* ---------- دسته‌بندی‌ها ---------- */
+    categories: [
+        { slug: 'oil-filter', name: 'روغن، فیلتر و مصرفی‌ها', image: '/assets/imgs/oil.png' },
+        { slug: 'brake',      name: 'لنت و دیسک ترمز',        image: '/assets/imgs/lent.png' },
+        { slug: 'suspension', name: 'کمک‌فنر و فنر',          image: '/assets/imgs/fanar.png' },
+        { slug: 'electrical', name: 'برق خودرو',              image: '/assets/imgs/bargh.png' },
+        { slug: 'belt',       name: 'تسمه و واترپمپ',         image: '/assets/imgs/tsme.png' },
+        { slug: 'clutch',     name: 'کلاچ و گیربکس',          image: '/assets/imgs/klch.png' },
+        { slug: 'cooling',    name: 'کولر و بخاری',           image: '/assets/imgs/kooler.png' },
+        { slug: 'exhaust',    name: 'اگزوز',                  image: '/assets/imgs/egzoz.png' },
+        { slug: 'engine',     name: 'موتور و تجهیزات جانبی',    image: '/assets/imgs/motor.png' },
+        { slug: 'other',      name: 'متفرقه',                 image: '/assets/imgs/ext.png' }
+    ],
 
-    /* ---------- مدل‌های خودرو (موقت - hardcode) ---------- */
+    /* ---------- مدل‌های خودرو ---------- */
     carModels: [
         'پراید ۱۱۱', 'پراید ۱۳۱', 'پراید ۱۳۲', 'پراید صندوق‌دار',
         'تیبا', 'تیبا ۲', 'ساینا', 'کوییک', 'شاهین', 'شاهین CVT',
@@ -63,13 +63,20 @@
     /* ---------- دامنه و API ---------- */
     baseUrl: 'http://127.0.0.1:5500',
     apiBase: 'http://localhost:8080/api',
-    useMockData: true,                 // ← چون گفتی لیست محصولات کامل نداری
+    useMockData: true,
     apiTimeout: 10000,
 
     /* ---------- مسیرهای API ---------- */
     endpoints: {
-        publicProducts:    '/public/products',
-        publicProductById: '/public/products/{id}'
+        publicProducts:      '/public/products',
+        publicProductById:   '/public/products/{id}',
+        publicProductBySlug: '/public/products/slug/{slug}'
+    },
+
+    /* ---------- تنظیمات تخفیف ---------- */
+    discount: {
+        showBadgeIfPercentGte: 5,    // اگر تخفیف >= ۵٪ بود، بج نمایش بده
+        badgeText: 'تخفیف ویژه'
     },
 
     /* ---------- تصاویر ---------- */
