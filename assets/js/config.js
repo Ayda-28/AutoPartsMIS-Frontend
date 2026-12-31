@@ -63,14 +63,18 @@
     /* ---------- دامنه و API ---------- */
     baseUrl: 'http://127.0.0.1:5500',
     apiBase: 'http://localhost:8080/api',
-    useMockData: true,
+    useMockData: false,          
     apiTimeout: 10000,
 
     /* ---------- مسیرهای API ---------- */
     endpoints: {
         publicProducts:      '/public/products',
         publicProductById:   '/public/products/{id}',
-        publicProductBySlug: '/public/products/slug/{slug}'
+        publicProductBySlug: '/public/products/slug/{slug}',
+        publicCategories:    '/public/categories',
+        publicVehicleTypes:  '/public/vehicle-types',
+        publicOrderCreate:   '/public/orders/create',
+        publicOrderTrack:    '/public/orders/track'
     },
 
     /* ---------- تنظیمات تخفیف ---------- */
